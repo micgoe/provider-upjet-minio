@@ -69,6 +69,14 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 			"minio_password": creds["minio_password"],
 			"minio_region":   creds["minio_region"],
 		}
+		
+		// Add SSL configuration if provided
+		if ssl, ok := creds["minio_ssl"]; ok && ssl != "" {
+			ps.Configuration["minio_ssl"] = ssl
+		}
+		if insecure, ok := creds["minio_insecure"]; ok && insecure != "" {
+			ps.Configuration["minio_insecure"] = insecure
+		}
 		return ps, nil
 	}
 }
